@@ -1,5 +1,6 @@
 package fr.bbe.exposition;
 
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
@@ -31,6 +32,7 @@ public class ConstructeurReponseRest implements Serializable {
     public static Response creerResponse(final Object objetRetourRessource, final int statusCode) {
         return Response.status(statusCode)
                 .entity(objetRetourRessource)
+                .type(MediaType.APPLICATION_JSON)
                 .build();
     }
 }
