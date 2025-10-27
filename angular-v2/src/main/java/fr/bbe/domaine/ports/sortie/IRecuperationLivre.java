@@ -1,13 +1,13 @@
-package fr.bbe.domaine.ports.entree;
+package fr.bbe.domaine.ports.sortie;
 
 import fr.bbe.domaine.modeles.Livre;
 import fr.bbe.domaine.modeles.exception.LivreIntrouvableException;
 
 import java.util.List;
 
-public interface IRecuperationLivresCU {
+public interface IRecuperationLivre {
 
     List<Livre> recupererCollectionLivres();
 
-    Livre recupererLivreParIdentifiant(Integer identifiantLivre) throws LivreIntrouvableException;
+    Livre recupererLivreParId(Integer identifiantLivre) throws LivreIntrouvableException;
 }

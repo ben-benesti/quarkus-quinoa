@@ -4,8 +4,6 @@ import fr.bbe.domaine.modeles.Livre;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
-import java.util.List;
 
 public class TestLivresConstantes {
 
@@ -19,8 +17,7 @@ public class TestLivresConstantes {
             "auteur_a",
             "desc_a",
             LocalDate.parse("01/01/2025", format),
-            3.5F,
-            List.of()
+            3.5F
     );
 
     public static final Livre LIVRE_B = new Livre(
@@ -29,8 +26,7 @@ public class TestLivresConstantes {
             "auteur_b",
             "desc_b",
             LocalDate.parse("02/01/2025", format),
-            7.8F,
-            List.of()
+            7.8F
     );
 
 }

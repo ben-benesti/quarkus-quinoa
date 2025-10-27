@@ -1,0 +1,26 @@
+<div class="px-2">
+  <table class="table table-striped border">
+    <thead>
+    <tr>
+      <th scope="col">Titre</th>
+      <th scope="col">Auteur</th>
+      <th scope="col">Date de sortie</th>
+      <th scope="col">Description</th>
+      <th scope="col">Note</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let livre of livres()">
+      <td>{{ livre.titre }}</td>
+      <td>{{ livre.auteur }}</td>
+      <td>{{ livre.dateSortie }}</td>
+      <td>{{ livre.description }}</td>
+      <td>{{ livre.note }}</td>
+      <td>
+        <button class="btn btn-sm btn-info" (click)="afficherLivre(livre)">Commentaires</button>
+      </td>
+    </tr>
+  </table>
+</div>
+<app-livre></app-livre>
+

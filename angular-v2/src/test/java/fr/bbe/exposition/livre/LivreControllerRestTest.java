@@ -2,7 +2,7 @@ package fr.bbe.exposition.livre;
 
 import fr.bbe.domaine.modeles.Livre;
 import fr.bbe.domaine.modeles.exception.LivreIntrouvableException;
-import fr.bbe.domaine.ports.entree.IRecuperationLivresCU;
+import fr.bbe.domaine.ports.entree.IRecuperationLivreCU;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import org.apache.http.HttpStatus;
@@ -22,7 +22,7 @@ import static io.restassured.RestAssured.given;
 public class LivreControllerRestTest {
 
     @InjectMock
-    IRecuperationLivresCU recuperationLivresCU;
+    IRecuperationLivreCU recuperationLivresCU;
 
     @Nested
     @DisplayName("Lorsque je récupère la collection de tous les livres existants")
@@ -48,7 +48,7 @@ public class LivreControllerRestTest {
                         .get(API_LIVRES)
                         .then()
                         .statusCode(HttpStatus.SC_OK)
-                        .body(Matchers.equalTo(expected.toString()));
+                        .body(Matchers.equalTo("[{\"identifiant\":1,\"titre\":\"titre_a\",\"auteur\":\"auteur_a\",\"description\":\"desc_a\",\"dateSortie\":\"2025-01-01\",\"note\":3.5},{\"identifiant\":2,\"titre\":\"titre_b\",\"auteur\":\"auteur_b\",\"description\":\"desc_b\",\"dateSortie\":\"2025-01-02\",\"note\":7.8}]"));
             }
         }
     }
@@ -94,7 +94,7 @@ public class LivreControllerRestTest {
                         .get(API_LIVRES+"/1")
                         .then()
                         .statusCode(HttpStatus.SC_OK)
-                        .body(Matchers.equalTo(LIVRE_A.toString()));
+                        .body(Matchers.equalTo("{\"identifiant\":1,\"titre\":\"titre_a\",\"auteur\":\"auteur_a\",\"description\":\"desc_a\",\"dateSortie\":\"2025-01-01\",\"note\":3.5}"));
             }
         }
     }

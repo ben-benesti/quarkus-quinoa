@@ -1,9 +1,8 @@
-package fr.bbe.infrastructure.livres.csv;
+package fr.bbe.infrastructure.livre.csv;
 
-import fr.bbe.domaine.modeles.Commentaire;
 import fr.bbe.domaine.modeles.Livre;
 import fr.bbe.domaine.modeles.exception.LivreIntrouvableException;
-import fr.bbe.domaine.ports.sortie.IRecuperationLivres;
+import fr.bbe.domaine.ports.sortie.IRecuperationLivre;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -13,16 +12,14 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import static fr.bbe.infrastructure.livres.csv.ConstantesCsv.*;
+import static fr.bbe.infrastructure.livre.csv.ConstantesCsv.*;
 
-public class RecuperationLivresCsv implements IRecuperationLivres {
+public class RecuperationLivreCsv implements IRecuperationLivre {
 
     InputStream source;
     CSVFormat formatLecteurCsv;
@@ -95,16 +92,6 @@ public class RecuperationLivresCsv implements IRecuperationLivres {
                 .setDescription(ligne.get(COLONNE_DESCRIPTION))
                 .setTitre(ligne.get(COLONNE_TITRE))
                 .setDateSortie(LocalDate.parse(ligne.get(COLONNE_DATE_SORTIE),FORMAT_DATE))
-                .setNote(Float.parseFloat(ligne.get(COLONNE_NOTE)))
-                .setCommentaires(transformerEnCommentaire(ligne.get(COLONNE_COMMENTAIRES)));
-    }
-
-    private List<Commentaire> transformerEnCommentaire(String commentaire) {
-        return Arrays.stream(commentaire.split(SEPARATEUR_COMMENTAIRE)).map(com ->
-                new Commentaire(
-                        com.split(SEPARATEUR_AUTEUR_CONTENU)[0],
-                        com.split(SEPARATEUR_AUTEUR_CONTENU)[1]
-                )
-        ).toList();
+                .setNote(Float.parseFloat(ligne.get(COLONNE_NOTE)));
     }
 }

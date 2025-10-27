@@ -2,16 +2,16 @@ package fr.bbe.domaine.casutilisations;
 
 import fr.bbe.domaine.modeles.Livre;
 import fr.bbe.domaine.modeles.exception.LivreIntrouvableException;
-import fr.bbe.domaine.ports.entree.IRecuperationLivresCU;
-import fr.bbe.domaine.ports.sortie.IRecuperationLivres;
+import fr.bbe.domaine.ports.entree.IRecuperationLivreCU;
+import fr.bbe.domaine.ports.sortie.IRecuperationLivre;
 
 import java.util.List;
 
-public class RecuperationLivresCU implements IRecuperationLivresCU {
+public class RecuperationLivreCU implements IRecuperationLivreCU {
 
-    IRecuperationLivres recuperationLivres;
+    IRecuperationLivre recuperationLivres;
 
-    public RecuperationLivresCU(IRecuperationLivres recuperationLivres) {
+    public RecuperationLivreCU(IRecuperationLivre recuperationLivres) {
         this.recuperationLivres = recuperationLivres;
     }
 

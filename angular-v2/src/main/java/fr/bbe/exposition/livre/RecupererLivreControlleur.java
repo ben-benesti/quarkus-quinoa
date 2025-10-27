@@ -1,14 +1,14 @@
-package fr.bbe.exposition.livres;
+package fr.bbe.exposition.livre;
 
 import fr.bbe.domaine.modeles.exception.LivreIntrouvableException;
-import fr.bbe.domaine.ports.entree.IRecuperationLivresCU;
+import fr.bbe.domaine.ports.entree.IRecuperationLivreCU;
 import fr.bbe.exposition.ConstructeurReponseRest;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.core.Response;
 
-public class RecupererLivresControlleur implements IRecupererLivresControlleur{
+public class RecupererLivreControlleur implements IRecupererLivreControlleur {
     @Inject
-    IRecuperationLivresCU recuperationLivresCU;
+    IRecuperationLivreCU recuperationLivresCU;
 
     @Override
     public Response recupererCollectionLivres() {

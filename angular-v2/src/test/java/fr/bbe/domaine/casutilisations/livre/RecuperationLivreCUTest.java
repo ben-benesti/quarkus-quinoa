@@ -1,17 +1,17 @@
 package fr.bbe.domaine.casutilisations.livre;
 
-import fr.bbe.domaine.casutilisations.RecuperationLivresCU;
+import fr.bbe.domaine.casutilisations.RecuperationLivreCU;
 import fr.bbe.domaine.modeles.exception.LivreIntrouvableException;
-import fr.bbe.domaine.ports.sortie.IRecuperationLivres;
+import fr.bbe.domaine.ports.sortie.IRecuperationLivre;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-class RecuperationLivresCUTest {
+class RecuperationLivreCUTest {
 
-    IRecuperationLivres recuperationLivres = Mockito.mock(IRecuperationLivres.class);
+    IRecuperationLivre recuperationLivres = Mockito.mock(IRecuperationLivre.class);
 
     @Nested
     @DisplayName("Récuperation d'un livre par son identifiant")
@@ -28,9 +28,9 @@ class RecuperationLivresCUTest {
                         new LivreIntrouvableException("")
                 );
 
-                RecuperationLivresCU recuperationLivresCU = new RecuperationLivresCU(recuperationLivres);
+                RecuperationLivreCU recuperationLivreCU = new RecuperationLivreCU(recuperationLivres);
                 Assertions.assertThrows(LivreIntrouvableException.class,
-                        () -> recuperationLivresCU.recupererLivreParIdentifiant(3));
+                        () -> recuperationLivreCU.recupererLivreParIdentifiant(3));
             }
 
         }

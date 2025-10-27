@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { HelloComponent } from './components/hello/hello.component';
+import { LivresComponent } from './components/livres/livres.component';
 
 @Component({
   selector: 'app-root',

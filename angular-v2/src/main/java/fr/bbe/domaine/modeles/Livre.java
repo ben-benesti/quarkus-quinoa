@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -19,5 +18,4 @@ public class Livre {
     private String description;
     private LocalDate dateSortie;
     private Float note;
-    private List<Commentaire> commentaires;
 }

@@ -1,0 +1,36 @@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasLivre">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Détails du livre</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div *ngIf="store.livreActif() as livre">
+        <div class="row px-5">
+          <div class="card mb-3 p-0" style="width: 18rem;">
+            <div class="card-body bg-body-secondary">
+              <h5 class="card-title ">{{ livre.titre }}</h5>
+              <p class="card-text">{{ livre.description }}</p>
+            </div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">{{ livre.auteur }}</li>
+              <li class="list-group-item">{{ livre.dateSortie }}</li>
+              <li class="list-group-item">{{ livre.note }}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row px-5">
+          <div *ngIf="store.commentaires() as commentaires">
+            <div *ngFor="let commentaire of commentaires" class="card  mb-1 row">
+              <h5 class="card-title bg-light">Commentaire de {{ commentaire.auteur }}</h5>
+              <p class="card-subtitle mb-2 text-body-secondary">Posté le {{ commentaire.dateCreation }}</p>
+              <div class="card-body">
+                {{ commentaire.contenu }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

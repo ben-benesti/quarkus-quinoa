@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HelloComponent } from './components/hello/hello.component';
+import { LivresComponent } from './components/livres/livres.component';
+import { LivreComponent } from './components/livre/livre.component';
 
 const routes: Routes = [
-  { path: 'hello-front', component: HelloComponent }
+  { path: 'livres', component: LivresComponent },
+  { path: 'livre/:idLivre', component: LivreComponent}
   ];
 
 @NgModule({

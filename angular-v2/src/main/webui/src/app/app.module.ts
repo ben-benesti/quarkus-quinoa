@@ -4,12 +4,14 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HelloComponent } from './components/hello/hello.component';
+import { LivresComponent } from './components/livres/livres.component';
+import { LivreComponent } from './components/livre/livre.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HelloComponent
+    LivresComponent,
+    LivreComponent
   ],
   imports: [
     BrowserModule,
